@@ -1,0 +1,156 @@
+.section {
+  width: 100%;
+  background-color: var(--token-white);
+  padding: 80px 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.inner {
+  width: 100%;
+  max-width: 1400px;
+}
+
+.desktopTrack {
+  width: 100%;
+  height: 2956px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stickyHeader {
+  position: sticky;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  z-index: 1;
+}
+
+.heading {
+  max-width: 540px;
+  text-align: center;
+}
+
+.stickyCardsRow {
+  position: sticky;
+  top: 310px;
+  z-index: 2;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 80px;
+}
+
+.processCard {
+  height: 400px;
+  background-color: var(--token-surface-light);
+  border: 2px solid var(--token-white);
+  border-radius: 24px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  box-shadow:
+    -1px 1px 3px rgba(0, 0, 0, 0.03),
+    -2px 5px 5px rgba(0, 0, 0, 0.03),
+    -5px 11px 7px rgba(0, 0, 0, 0.02);
+  transition: transform 0.1s linear, opacity 0.15s linear;
+}
+
+.cardTop {
+  padding: 20px 16px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.stepBadge {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background-color: var(--token-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cardText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 243px;
+}
+
+.cardImage {
+  width: 220px;
+  height: 220px;
+  object-fit: contain;
+  margin-top: 12px;
+  filter: drop-shadow(-4px 27px 26px rgba(0, 0, 0, 0.12));
+  pointer-events: none;
+}
+
+.compactLayout {
+  display: none;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.compactHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.compactRow {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 20px 24px 36px;
+  scroll-snap-type: x mandatory;
+}
+
+.compactCard {
+  flex: none;
+  width: 299px;
+  height: 400px;
+  background-color: var(--token-surface-light);
+  border: 2px solid var(--token-white);
+  border-radius: 24px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  scroll-snap-align: center;
+  box-shadow: 0px 12px 30px rgba(0, 0, 0, 0.06);
+}
+
+@media (max-width: 1399.98px) {
+  .section {
+    padding: 72px 0 72px 48px;
+  }
+  .desktopTrack {
+    display: none;
+  }
+  .compactLayout {
+    display: flex;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .section {
+    padding: 48px 0;
+  }
+}

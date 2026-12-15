@@ -1,0 +1,133 @@
+.section {
+  width: 100%;
+  background-color: var(--token-white);
+  padding: 80px 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 80px;
+}
+
+.inner {
+  width: 100%;
+  max-width: 1400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 64px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.heading {
+  max-width: 440px;
+  text-align: center;
+}
+
+.faqBody {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 44px;
+}
+
+.accordionList {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.faqItem {
+  width: 100%;
+  background-color: var(--token-surface-light);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.faqSummary {
+  list-style: none;
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+}
+
+.faqSummary::-webkit-details-marker {
+  display: none;
+}
+
+.toggleTile {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: var(--token-surface-muted);
+  box-shadow: 0px 0px 0px 0.5px var(--token-black-08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.faqAnswerWrap {
+  padding: 0 32px 24px;
+}
+
+.faqAnswer {
+  max-width: 689px;
+  color: var(--token-text-body);
+}
+
+.faqFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.contactLink {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--token-dark);
+  text-decoration: underline;
+}
+
+.bottomDivider {
+  width: 100%;
+  max-width: 1400px;
+  height: 1px;
+  background-color: var(--token-black-08);
+}
+
+@media (max-width: 1399.98px) {
+  .section {
+    padding: 72px 48px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .section {
+    padding: 48px 24px;
+    gap: 48px;
+  }
+  .inner {
+    gap: 48px;
+  }
+  .faqSummary {
+    padding: 20px;
+  }
+  .faqAnswerWrap {
+    padding: 0 20px 20px;
+  }
+}

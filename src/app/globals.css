@@ -1,0 +1,463 @@
+@import "../styles/fonts.css";
+
+:root {
+  --token-bg-page: #fafafa;
+  --token-surface-light: #f4f5f5;
+  --token-surface-muted: #ededed;
+  --token-surface-card: #dedede;
+  --token-border-strong: #c4c4c4;
+  --token-text-subtle: #878787;
+  --token-text-secondary: #5b5b5b;
+  --token-text-muted: #464646;
+  --token-surface-dark-2: #2a2a2a;
+  --token-surface-dark-1: #1b1b1b;
+  --token-dark: #0f0f0f;
+  --token-orange: #ff6937;
+  --token-orange-tint: rgba(255, 105, 55, 0.1);
+  --token-white: #ffffff;
+  --token-text-body: #6e6e6e;
+  --token-purple: #6d50ff;
+  --token-cyan: #60e2e1;
+  --token-pink: #fb75f4;
+  --token-yellow: #fccc6c;
+  --token-lime: #b2fc6a;
+  --token-star-orange: #ff6836;
+  --token-white-15: rgba(255, 255, 255, 0.15);
+  --token-white-07: rgba(255, 255, 255, 0.07);
+  --token-white-05: rgba(255, 255, 255, 0.05);
+  --token-white-70: rgba(255, 255, 255, 0.7);
+  --token-black-60: rgba(0, 0, 0, 0.6);
+  --token-black-15: rgba(0, 0, 0, 0.15);
+  --token-black-08: rgba(0, 0, 0, 0.08);
+  --token-black-06: rgba(0, 0, 0, 0.06);
+  --token-black: #000000;
+  --font-satoshi: "Satoshi Variable", "Satoshi", "Inter", sans-serif;
+  --font-satoshi-static: "Satoshi", "Satoshi Variable", "Inter", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 108px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--token-white);
+  color: var(--token-dark);
+  font-family: var(--font-satoshi);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--token-purple);
+  outline-offset: 2px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1000;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--token-dark);
+  color: var(--token-white);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Typography Presets matching Framer exact styles */
+.type-h1 {
+  font-family: var(--font-satoshi);
+  font-size: 92px;
+  font-variation-settings: "wght" 800;
+  font-weight: 800;
+  letter-spacing: -5px;
+  line-height: 95%;
+  color: var(--token-dark);
+}
+
+.type-h2 {
+  font-family: var(--font-satoshi);
+  font-size: 64px;
+  font-variation-settings: "wght" 800;
+  font-weight: 800;
+  letter-spacing: -3.5px;
+  line-height: 100%;
+  color: var(--token-dark);
+}
+
+.type-h3 {
+  font-family: var(--font-satoshi);
+  font-size: 48px;
+  font-variation-settings: "wght" 800;
+  font-weight: 800;
+  letter-spacing: -3px;
+  line-height: 115%;
+  color: var(--token-dark);
+}
+
+.type-h4 {
+  font-family: var(--font-satoshi);
+  font-size: 36px;
+  font-variation-settings: "wght" 800;
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 115%;
+  color: var(--token-dark);
+}
+
+.type-h5 {
+  font-family: var(--font-satoshi);
+  font-size: 28px;
+  font-variation-settings: "wght" 800;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 115%;
+  color: var(--token-dark);
+}
+
+.type-h6 {
+  font-family: var(--font-satoshi);
+  font-size: 20px;
+  font-variation-settings: "wght" 800;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 120%;
+  color: var(--token-dark);
+}
+
+.type-body-lg {
+  font-family: var(--font-satoshi);
+  font-size: 20px;
+  font-variation-settings: "wght" 600;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  line-height: 135%;
+  color: var(--token-text-secondary);
+}
+
+.type-body {
+  font-family: var(--font-satoshi);
+  font-size: 16px;
+  font-variation-settings: "wght" 600;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  line-height: 140%;
+  color: var(--token-text-body);
+}
+
+.type-body-sm {
+  font-family: var(--font-satoshi);
+  font-size: 14px;
+  font-variation-settings: "wght" 600;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  line-height: 140%;
+}
+
+.type-btn-lg {
+  font-family: var(--font-satoshi);
+  font-size: 16px;
+  font-variation-settings: "wght" 700;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 140%;
+}
+
+.type-btn-sm {
+  font-family: var(--font-satoshi);
+  font-size: 14px;
+  font-variation-settings: "wght" 700;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 140%;
+}
+
+@media (max-width: 1399.98px) {
+  .type-h4 {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .type-h1 {
+    font-size: 74px;
+  }
+  .type-h2 {
+    font-size: 51px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .type-h1 {
+    font-size: 59px;
+    letter-spacing: -3.5px;
+  }
+  .type-h2 {
+    font-size: 42px;
+    letter-spacing: -2.2px;
+  }
+  .type-h3 {
+    font-size: 36px;
+    letter-spacing: -2px;
+  }
+  .type-h5 {
+    font-size: 24px;
+  }
+}
+
+/* Shared 3D Pill Buttons */
+.btn-primary-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 17px 34px;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  color: var(--token-white);
+  background: linear-gradient(180deg, rgb(57, 57, 57) 0%, rgb(15, 15, 15) 100%);
+  box-shadow:
+    0px 1px 3px 0px rgba(0, 0, 0, 0.1),
+    0px 5px 5px 0px rgba(0, 0, 0, 0.09),
+    0px 11px 7px 0px rgba(0, 0, 0, 0.05),
+    0px 19px 8px 0px rgba(0, 0, 0, 0.01),
+    0px 0px 0px 1px rgb(0, 0, 0),
+    inset 0px 1.5px 0px 0px rgba(255, 255, 255, 0.25);
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary-pill:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.btn-primary-pill:active {
+  transform: translateY(0);
+}
+
+.btn-primary-pill--sm {
+  padding: 10px 22px;
+}
+
+.btn-secondary-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 17px 34px;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  color: var(--token-dark);
+  background: var(--token-surface-light);
+  box-shadow: 0px 0px 0px 0.5px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-secondary-pill:hover {
+  transform: translateY(-1px);
+  background: var(--token-surface-muted);
+}
+
+.btn-white-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 17px 34px;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  color: var(--token-dark);
+  background: var(--token-white);
+  box-shadow:
+    0px 1px 2px 0px rgba(0, 0, 0, 0.02),
+    0px 4px 4px 0px rgba(0, 0, 0, 0.02),
+    0px 10px 6px 0px rgba(0, 0, 0, 0.01),
+    0px 0px 0px 0.5px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-white-pill:hover {
+  transform: translateY(-1px);
+  background: var(--token-bg-page);
+}
+
+/* Shared Dark Icon Badge */
+.icon-badge-dark {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, rgb(58, 58, 58) 0%, rgb(15, 15, 15) 100%);
+  box-shadow:
+    inset 0px 1px 0px 0px rgba(255, 255, 255, 0.25),
+    0px 0px 0px 0.5px rgb(15, 15, 15),
+    0px 44px 18px 0px rgba(0, 0, 0, 0.01),
+    0px 25px 15px 0px rgba(0, 0, 0, 0.05),
+    0px 11px 11px 0px rgba(0, 0, 0, 0.09),
+    0px 3px 6px 0px rgba(0, 0, 0, 0.1);
+}
+
+/* Shared Section Pill */
+.section-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-variation-settings: "wght" 600;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  line-height: 140%;
+}
+
+.section-pill--light {
+  background-color: var(--token-surface-light);
+  color: var(--token-dark);
+}
+
+.section-pill--dark {
+  background-color: var(--token-surface-dark-2);
+  color: var(--token-white);
+}
+
+.section-pill--lime {
+  background-color: var(--token-lime);
+  color: var(--token-dark);
+}
+
+.section-pill--cyan {
+  background-color: var(--token-cyan);
+  color: var(--token-dark);
+}
+
+.section-pill--yellow {
+  background-color: var(--token-yellow);
+  color: var(--token-dark);
+}
+
+/* Sibling fade nav link effect from original HTML */
+.sibling-fade-group:hover .sibling-fade-link:not(:hover) {
+  color: var(--token-text-subtle) !important;
+}
+
+.sibling-fade-link {
+  transition: color 0.25s ease;
+}
+
+/* Marquee keyframes */
+@keyframes educore-marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: educore-marquee-x 28s linear infinite;
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: educore-marquee-x 20s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-slow {
+    animation: none;
+  }
+}
+
+/* Accordion animation using modern CSS ::details-content where supported */
+details.educore-details::details-content {
+  overflow: clip;
+  contain: layout;
+}
+
+@supports (interpolate-size: allow-keywords) {
+  details.educore-details::details-content {
+    interpolate-size: allow-keywords;
+  }
+
+  details.educore-details:not([open])::details-content {
+    block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    details.educore-details::details-content {
+      transition: block-size 0.3s ease-in-out, content-visibility 0.3s ease-in-out;
+      transition-behavior: allow-discrete;
+    }
+  }
+}

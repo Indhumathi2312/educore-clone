@@ -1,0 +1,114 @@
+.section {
+  width: 100%;
+  background-color: var(--token-white);
+  padding: 80px 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.inner {
+  width: 100%;
+  max-width: 1400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 64px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.heading {
+  max-width: 570px;
+  text-align: center;
+}
+
+.coverflowWrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.arcStage {
+  position: relative;
+  width: 100%;
+  height: 362px;
+  touch-action: pan-y;
+}
+
+.photoCard {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 235px;
+  height: 317px;
+  margin-left: -117.5px;
+  margin-top: -158.5px;
+  border-radius: 16px;
+  border: 3px solid var(--token-white);
+  background-color: var(--token-surface-light);
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  box-shadow:
+    0 19px 47px -1px rgba(0, 0, 0, 0.12),
+    0 4px 8px -1px rgba(0, 0, 0, 0.06);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.controlsRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.navBtn {
+  width: 65px;
+  height: 48px;
+  border-radius: 100px;
+  border: none;
+  background: var(--token-surface-light);
+  box-shadow:
+    0px 1px 2px rgba(0, 0, 0, 0.06),
+    0px 4px 8px rgba(0, 0, 0, 0.04),
+    inset 0px 1px 0px rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.navBtn:hover {
+  transform: scale(1.04);
+}
+
+.activeLabel {
+  min-width: 132px;
+  text-align: center;
+  color: var(--token-dark);
+}
+
+@media (max-width: 1399.98px) {
+  .section {
+    padding: 72px 48px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .section {
+    padding: 48px 24px;
+  }
+  .inner {
+    gap: 48px;
+  }
+}

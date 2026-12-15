@@ -1,0 +1,233 @@
+.section {
+  width: 100%;
+  background-color: var(--token-white);
+  padding: 80px 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.inner {
+  width: 100%;
+  max-width: 1400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.heading {
+  text-align: center;
+}
+
+.toggleRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toggleLabel {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 14px;
+  font-variation-settings: "wght" 600;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: var(--token-text-subtle);
+  transition: color 0.2s ease;
+}
+
+.toggleLabelActive {
+  color: var(--token-dark);
+}
+
+.switchTrack {
+  position: relative;
+  width: 40px;
+  height: 18px;
+  border-radius: 100px;
+  border: none;
+  background-color: var(--token-dark);
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.2s ease;
+}
+
+.switchTrackOn {
+  background-color: var(--token-purple);
+}
+
+.switchThumb {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 100px;
+  background: var(--token-white);
+  box-shadow:
+    0px 1px 3px rgba(0, 0, 0, 0.16),
+    0px 0px 0px 0.5px rgba(0, 0, 0, 0.08);
+  transition: left 0.2s ease;
+}
+
+.switchThumbOn {
+  left: 16px;
+}
+
+.cardsGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 32px;
+}
+
+.cardOuter {
+  position: relative;
+  min-height: 566px;
+  display: flex;
+}
+
+.popularTab {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  background-color: var(--token-dark);
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  padding: 6px 12px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 0;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  background-color: var(--token-surface-light);
+  border-radius: 16px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  overflow: hidden;
+}
+
+.cardPopular {
+  background-color: var(--token-white);
+  box-shadow:
+    0px 24px 60px rgba(0, 0, 0, 0.1),
+    0px 0px 0px 1px var(--token-black-08);
+}
+
+.popularDecoration {
+  position: absolute;
+  top: -58px;
+  right: -83px;
+  width: 189px;
+  height: 189px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.cardBody {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.cardHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.priceBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.priceValue {
+  color: var(--token-dark);
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--token-black-08);
+}
+
+.featuresList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.featureItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.checkPill {
+  width: 30px;
+  height: 24px;
+  border-radius: 6px;
+  background-color: var(--token-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.cardPopular .checkPill {
+  background-color: var(--token-surface-light);
+}
+
+.cardCta {
+  width: 100%;
+}
+
+@media (max-width: 1399.98px) {
+  .section {
+    padding: 72px 48px;
+  }
+  .cardsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 56px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .section {
+    padding: 48px 24px;
+  }
+  .cardsGrid {
+    grid-template-columns: 1fr;
+    row-gap: 56px;
+  }
+  .cardOuter {
+    min-height: auto;
+  }
+}

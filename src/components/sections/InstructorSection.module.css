@@ -1,0 +1,214 @@
+.section {
+  width: 100%;
+  background-color: var(--token-white);
+  padding: 80px 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.inner {
+  width: 100%;
+  max-width: 1400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 64px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.heading {
+  text-align: center;
+}
+
+.body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.cardsRow {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+}
+
+.photoCard {
+  flex: 1;
+  height: 726px;
+  border-radius: 32px;
+  overflow: hidden;
+  padding: 16px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.photoImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.yearsStatCard {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  background-color: var(--token-white);
+  border-radius: 16px;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.statTextCol {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.penIconTile {
+  width: 72px;
+  height: 72px;
+  border-radius: 7px;
+  background-color: var(--token-surface-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cardsStack {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bioCard {
+  position: relative;
+  height: 504px;
+  background-color: var(--token-surface-light);
+  border-radius: 24px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.bioText {
+  position: relative;
+  z-index: 1;
+  color: var(--token-dark);
+}
+
+.bioDecoration {
+  position: absolute;
+  bottom: -90px;
+  right: -130px;
+  width: 360px;
+  height: 360px;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(-14px 24px 26px rgba(0, 0, 0, 0.05))
+    drop-shadow(-55px 97px 48px rgba(0, 0, 0, 0.04));
+}
+
+.philosophyCard {
+  min-height: 210px;
+  background-color: var(--token-lime);
+  border-radius: 24px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.philosophyText {
+  max-width: 521px;
+  color: var(--token-dark);
+}
+
+.brandsWrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.brandsMask {
+  width: 100%;
+  max-width: 450px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0%, #000 27%, #000 71%, rgba(0, 0, 0, 0.2) 100%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0%, #000 27%, #000 71%, rgba(0, 0, 0, 0.2) 100%);
+}
+
+.brandsTrack {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-right: 24px;
+}
+
+.brandLogo {
+  display: block;
+  object-fit: contain;
+}
+
+@media (max-width: 1399.98px) {
+  .section {
+    padding: 72px 48px;
+  }
+  .cardsRow {
+    flex-direction: column;
+  }
+  .photoCard {
+    flex: none;
+    height: 600px;
+  }
+  .bioDecoration {
+    width: 260px;
+    height: 260px;
+    bottom: -42px;
+    right: -83px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .section {
+    padding: 48px 24px;
+  }
+  .inner {
+    gap: 48px;
+  }
+  .photoCard {
+    height: 473px;
+  }
+  .bioCard {
+    height: 457px;
+  }
+  .bioDecoration {
+    width: 163px;
+    height: 168px;
+    bottom: -12px;
+    right: -34px;
+  }
+  .philosophyCard {
+    height: 265px;
+  }
+}

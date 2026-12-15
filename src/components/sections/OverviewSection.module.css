@@ -1,0 +1,391 @@
+.section {
+  width: 100%;
+  background-color: var(--token-white);
+  padding: 80px 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.inner {
+  width: 100%;
+  max-width: 1400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 64px;
+}
+
+.headingGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.heading {
+  text-align: center;
+}
+
+.bentoGrid {
+  width: 100%;
+  height: 700px;
+  display: flex;
+  gap: 12px;
+}
+
+.bentoCol {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.basicsCard {
+  flex: 1;
+  width: 100%;
+  border-radius: 20px;
+  background-color: var(--token-surface-light);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+}
+
+.cardTitle {
+  max-width: 289px;
+  color: var(--token-dark);
+  position: relative;
+  z-index: 2;
+}
+
+.basicsVisual {
+  position: relative;
+  width: 100%;
+  height: 216px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.swatchCard {
+  position: absolute;
+  top: 26px;
+  left: 0;
+  z-index: 2;
+  background: var(--token-white);
+  border-radius: 14.75px;
+  padding: 22px;
+  box-shadow:
+    7px 14px 34px rgba(0, 0, 0, 0.06),
+    27px 56px 62px rgba(0, 0, 0, 0.05);
+  transition: transform 0.25s ease;
+}
+
+.basicsCard:hover .swatchCard {
+  transform: translateY(-4px);
+}
+
+.swatchRow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.swatchBox {
+  width: 29px;
+  height: 29px;
+  border-radius: 7.37px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.swatchActive {
+  transform: scale(1.08);
+  box-shadow:
+    0px 2px 6px rgba(0, 76, 255, 0.22),
+    0px 11px 12px rgba(0, 76, 255, 0.16);
+}
+
+.sizeCard {
+  background: var(--token-white);
+  border-radius: 14.75px;
+  padding: 20px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.sizeRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sizeBtn {
+  width: 46px;
+  height: 38px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--token-text-secondary);
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sizeBtnActive {
+  background-color: var(--token-surface-dark-2);
+  color: var(--token-bg-page);
+  box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.12);
+}
+
+.portfolioCard {
+  flex: 1;
+  width: 100%;
+  border-radius: 20px;
+  background-color: var(--token-surface-light);
+  padding: 32px 32px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  overflow: hidden;
+  position: relative;
+}
+
+.portfolioMockup {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.portfolioGlow {
+  position: absolute;
+  top: -7px;
+  width: 283px;
+  height: 159px;
+  border-radius: 12px;
+  background-color: rgba(0, 0, 0, 0.03);
+  transition: top 0.25s ease;
+}
+
+.portfolioCard:hover .portfolioGlow {
+  top: -13px;
+}
+
+.portfolioImg {
+  position: relative;
+  z-index: 1;
+  width: 299px;
+  height: auto;
+  object-fit: cover;
+  filter: drop-shadow(0px 26px 39px rgba(0, 0, 0, 0.1));
+}
+
+.liveMapCard {
+  flex: 1;
+  height: 700px;
+  border-radius: 20px;
+  background-color: var(--token-surface-light);
+  padding: 24px 24px 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+}
+
+.liveMapImg {
+  width: 400px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0px 19px 18px rgba(0, 0, 0, 0.05))
+    drop-shadow(0px 76px 32px rgba(0, 0, 0, 0.05));
+}
+
+.critiqueCard {
+  flex: 1;
+  width: 100%;
+  border-radius: 20px;
+  background-color: var(--token-surface-light);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+
+.critiquePhotos {
+  position: absolute;
+  bottom: -29px;
+  left: 4%;
+  width: 92%;
+  height: 188px;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.critiquePhotoLeft,
+.critiquePhotoRight {
+  width: 55%;
+  height: 218px;
+  border-radius: 10.5px;
+  border: 3px solid var(--token-bg-page);
+  overflow: hidden;
+  box-shadow: 0px 19px 19px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.critiquePhotoLeft {
+  transform: rotate(-5deg);
+}
+
+.critiquePhotoRight {
+  transform: rotate(3deg);
+  margin-left: -14px;
+}
+
+.critiqueCard:hover .critiquePhotoLeft {
+  transform: rotate(-7deg) translateY(-6px);
+}
+
+.critiqueCard:hover .critiquePhotoRight {
+  transform: rotate(5deg) translateY(-6px);
+}
+
+.critiquePhotoLeft img,
+.critiquePhotoRight img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.jobReadyCard {
+  flex: 1;
+  width: 100%;
+  border-radius: 20px;
+  background-color: var(--token-surface-light);
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.jobReadyTitle {
+  max-width: 81%;
+}
+
+.jobReadyAssetWrap {
+  position: absolute;
+  bottom: -115px;
+  right: -75px;
+  width: 339px;
+  height: 323px;
+  pointer-events: none;
+}
+
+.jobReadyImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(-8px 18px 19px rgba(0, 0, 0, 0.1))
+    drop-shadow(-34px 71px 34px rgba(0, 0, 0, 0.2));
+}
+
+.featureRow {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+}
+
+.featureCard {
+  flex: 1;
+  border-radius: 12px;
+  border: 1px solid var(--token-surface-muted);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  background: var(--token-white);
+}
+
+.featureIconTile {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.featureText {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (max-width: 1399.98px) {
+  .section {
+    padding: 72px 48px;
+  }
+  .bentoGrid {
+    flex-direction: column;
+    height: auto;
+  }
+  .bentoCol {
+    flex-direction: row;
+    height: 344px;
+  }
+  .liveMapCard {
+    height: 514px;
+    flex: none;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .section {
+    padding: 48px 24px;
+  }
+  .inner {
+    gap: 48px;
+  }
+  .bentoCol {
+    flex-direction: column;
+    height: auto;
+  }
+  .basicsCard {
+    min-height: 340px;
+  }
+  .portfolioCard {
+    min-height: 320px;
+  }
+  .critiqueCard,
+  .jobReadyCard {
+    min-height: 304px;
+  }
+  .liveMapCard {
+    height: 520px;
+    padding: 24px 12px 0;
+  }
+  .featureRow {
+    flex-direction: column;
+  }
+}

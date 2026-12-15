@@ -1,0 +1,164 @@
+.wrapper {
+  width: 100%;
+  background-color: var(--token-white);
+  padding: 168px 120px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.inner {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.subtext {
+  max-width: 580px;
+  color: var(--token-text-body);
+}
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.formCard {
+  background-color: var(--token-surface-light);
+  border-radius: 24px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nameRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--token-dark);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--token-black-08);
+  background-color: var(--token-white);
+  padding: 14px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--token-dark);
+}
+
+.textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.infoCard {
+  background-color: var(--token-dark);
+  color: var(--token-white);
+  border-radius: 24px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.highlightsList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.highlightItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--token-white-70);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.highlightDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--token-lime);
+  flex-shrink: 0;
+}
+
+.legalCards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.legalCard {
+  background-color: var(--token-surface-light);
+  border-radius: 20px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.notFoundBox {
+  width: 100%;
+  max-width: 680px;
+  padding: 48px;
+  border-radius: 28px;
+  background-color: var(--token-surface-light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .wrapper {
+    padding: 148px 40px 64px;
+  }
+  .contactGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .wrapper {
+    padding: 130px 24px 48px;
+  }
+  .nameRow {
+    grid-template-columns: 1fr;
+  }
+  .formCard,
+  .infoCard {
+    padding: 24px;
+  }
+}

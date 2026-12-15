@@ -1,0 +1,225 @@
+.section {
+  width: 100%;
+  background-color: var(--token-white);
+  padding: 80px 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.panel {
+  width: 100%;
+  max-width: 1400px;
+  background-color: var(--token-dark);
+  border-radius: 36px;
+  padding: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 64px;
+}
+
+.headingGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.heading {
+  color: var(--token-white);
+  text-align: center;
+  max-width: 500px;
+}
+
+.carouselWrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  touch-action: pan-y;
+}
+
+.cardsStage {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
+}
+
+.mobileSingleCard {
+  width: 100%;
+  background-color: var(--token-surface-card);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  box-shadow: 0px 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.mobileQuoteText {
+  margin: 0;
+  color: var(--token-dark);
+  font-family: var(--font-satoshi-static);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.7px;
+  line-height: 1.2em;
+}
+
+.mobileAuthorRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mobileAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background-color: var(--token-surface-dark-2);
+}
+
+.photoCard {
+  width: 400px;
+  height: 438px;
+  border-radius: 24px;
+  overflow: hidden;
+  background-color: var(--token-surface-dark-2);
+  transform: rotate(-3deg) skewX(-0.78deg);
+  margin-right: -38px;
+  z-index: 1;
+  flex-shrink: 0;
+  box-shadow: 0px 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.photoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.quoteCard {
+  width: 400px;
+  height: 438px;
+  border-radius: 24px;
+  background-color: var(--token-surface-card);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  transform: rotate(3deg) skewX(0.78deg);
+  z-index: 2;
+  flex-shrink: 0;
+  box-shadow: 0px 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.quoteTop {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+}
+
+.quoteText {
+  margin: 0;
+  color: var(--token-dark);
+  font-family: var(--font-satoshi-static);
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.15em;
+}
+
+.authorMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.authorName {
+  color: var(--token-dark);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.authorRole {
+  color: var(--token-text-secondary);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.controlBtn {
+  width: 65px;
+  height: 48px;
+  border-radius: 100px;
+  border: none;
+  background: var(--token-white-07);
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.controlBtn:hover {
+  background: var(--token-white-15);
+  transform: scale(1.04);
+}
+
+.counterPill {
+  background: var(--token-surface-dark-2);
+  padding: 4px 12px;
+  border-radius: 100px;
+  color: var(--token-white);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+@media (max-width: 1399.98px) {
+  .section {
+    padding: 72px 48px;
+  }
+  .panel {
+    padding: 40px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .section {
+    padding: 48px 20px;
+  }
+  .panel {
+    padding: 24px;
+    gap: 48px;
+    border-radius: 24px;
+  }
+  .cardsStage {
+    min-height: auto;
+  }
+}

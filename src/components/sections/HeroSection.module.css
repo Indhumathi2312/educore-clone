@@ -1,0 +1,333 @@
+.hero {
+  position: relative;
+  width: 100%;
+  background-color: var(--token-white);
+  padding: 156px 120px 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.bgWrapper {
+  position: absolute;
+  top: -6px;
+  left: calc(50% - min(1400px, 100%) / 2);
+  width: 100%;
+  max-width: 1400px;
+  height: 1174px;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.dottedGrid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0.05;
+  display: grid;
+  grid-template-columns: repeat(2, 591px);
+  justify-content: center;
+}
+
+.dotTile {
+  width: 591px;
+  height: 444px;
+  object-fit: cover;
+  display: block;
+}
+
+.radialFade {
+  position: absolute;
+  inset: -200px 0 0;
+  background: radial-gradient(
+    53.15% 53.15% at 48.71% 45.82%,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 1) 100%
+  );
+}
+
+.contentWrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+}
+
+.heroTop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+}
+
+.headlineGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+}
+
+.pillRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border-radius: 100px;
+  background-color: var(--token-surface-light);
+}
+
+.newBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 10px;
+  border-radius: 100px;
+  background: var(--token-purple);
+  color: var(--token-white);
+  font-size: 13px;
+  font-variation-settings: "wght" 700;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  line-height: 140%;
+}
+
+.pillOpenText {
+  font-size: 14px;
+  font-variation-settings: "wght" 600;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  line-height: 140%;
+  color: var(--token-dark);
+}
+
+.title {
+  max-width: 710px;
+  text-align: center;
+}
+
+.subtitle {
+  max-width: 478px;
+  text-align: center;
+  color: var(--token-text-secondary);
+}
+
+.ctas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.chipsMask {
+  width: 284px;
+  overflow: hidden;
+  padding: 4px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 35%, #000 65%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 35%, #000 65%, transparent 100%);
+}
+
+.chipsTrack {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-right: 16px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.chipIconTile {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--token-surface-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.showcaseWrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.floatingBadge {
+  position: absolute;
+  top: 72px;
+  left: 16px;
+  width: 240px;
+  height: 240px;
+  object-fit: contain;
+  z-index: 2;
+  filter: drop-shadow(12px 20px 22px rgba(0, 0, 0, 0.08));
+  pointer-events: none;
+}
+
+.dashboardFrame {
+  width: 100%;
+  border-radius: 24px;
+  border: 1px solid var(--token-surface-light);
+  overflow: hidden;
+  background: var(--token-white);
+  box-shadow: 0px 20px 60px rgba(0, 0, 0, 0.06);
+}
+
+.dashboardImg {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.earningCard {
+  position: absolute;
+  top: -64px;
+  right: 112px;
+  width: 222px;
+  height: 177px;
+  padding: 12.5px;
+  border-radius: 18px;
+  background-color: var(--token-dark);
+  z-index: 2;
+  box-shadow:
+    -0.72px 5.75px 10.86px rgba(0, 0, 0, 0.11),
+    -3.59px 28.73px 66.81px rgba(0, 0, 0, 0.22);
+}
+
+.earningCardInner {
+  padding: 12.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 12.5px;
+}
+
+.earningIconCircle {
+  width: 37px;
+  height: 37px;
+  border-radius: 37px;
+  background: var(--token-surface-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.earningBody {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.earningMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.earningTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.earningLabel {
+  color: var(--token-text-subtle);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.earningValue {
+  color: var(--token-white);
+  font-size: 28px;
+  font-variation-settings: "wght" 700;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.1;
+}
+
+.earningDeltaRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.deltaBadge {
+  background: var(--token-surface-dark-1);
+  border-radius: 3px;
+  padding: 2px 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.deltaPercent {
+  color: #83bf6e;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.deltaPeriod {
+  color: var(--token-text-subtle);
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.sparklineWrap {
+  width: 62px;
+  height: 31px;
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 1399.98px) {
+  .hero {
+    padding: 148px 48px 72px;
+  }
+  .floatingBadge {
+    width: 180px;
+    height: 180px;
+    top: 84px;
+    left: -16px;
+  }
+  .earningCard {
+    top: -48px;
+    right: 24px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .hero {
+    padding: 148px 24px 56px;
+  }
+  .contentWrapper {
+    gap: 32px;
+  }
+  .ctas {
+    flex-direction: column;
+    align-items: center;
+  }
+  .floatingBadge,
+  .earningCard {
+    display: none;
+  }
+  .dashboardFrame {
+    border-radius: 16px;
+  }
+}

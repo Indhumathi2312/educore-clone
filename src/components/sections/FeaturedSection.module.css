@@ -1,0 +1,71 @@
+.section {
+  width: 100%;
+  background-color: var(--token-white);
+  padding: 80px 120px 66px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.inner {
+  width: 100%;
+  max-width: 1400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+}
+
+.heading {
+  color: var(--token-text-body);
+  text-align: center;
+}
+
+.tickerMask {
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-right: 16px;
+}
+
+.logoCard {
+  width: 220px;
+  height: 140px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  background-color: var(--token-surface-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+}
+
+.logoIcon {
+  width: auto;
+  height: 24px;
+  display: block;
+}
+
+@media (max-width: 1399.98px) {
+  .section {
+    padding: 72px 48px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .section {
+    padding: 48px 0;
+  }
+  .logoCard {
+    width: 180px;
+    height: 100px;
+  }
+}
