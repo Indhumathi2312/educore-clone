@@ -69,31 +69,6 @@
   display: block;
 }
 
-.dotsBar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background-color: var(--token-surface-light);
-}
-
-.dotBtn {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  border: none;
-  padding: 0;
-  background-color: var(--token-border-strong);
-  cursor: pointer;
-  transition: width 0.25s ease, background-color 0.25s ease;
-}
-
-.dotBtnActive {
-  width: 24px;
-  background-color: var(--token-dark);
-}
-
 @media (max-width: 1399.98px) {
   .section {
     padding: 72px 48px;

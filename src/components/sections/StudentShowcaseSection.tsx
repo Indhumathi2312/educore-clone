@@ -10,16 +10,14 @@ export function StudentShowcaseSection() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [scrollScale, setScrollScale] = useState(0.5);
   const [isDesktop, setIsDesktop] = useState(true);
-  const [manualOverride, setManualOverride] = useState(false);
 
   // Match Framer's 1200ms automatic showcase variant cycle (ANyDP)
   useEffect(() => {
-    if (manualOverride) return;
     const timer = window.setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % studentShowcaseData.slides.length);
     }, 1200);
     return () => window.clearInterval(timer);
-  }, [manualOverride]);
+  }, []);
 
   useEffect(() => {
     const updateViewport = () => {
@@ -49,7 +47,7 @@ export function StudentShowcaseSection() {
     };
   }, []);
 
-  const effectiveScale = isDesktop && !manualOverride ? scrollScale : 1;
+  const effectiveScale = isDesktop ? scrollScale : 1;
 
   return (
     <section id="student-showcase" className={styles.section}>
@@ -87,27 +85,6 @@ export function StudentShowcaseSection() {
                   />
                 </div>
               ))}
-            </div>
-
-            {/* Subtle accessible slide selector dots */}
-            <div className={styles.dotsBar} role="tablist" aria-label="Student project previews">
-              {studentShowcaseData.slides.map((slide, idx) => {
-                const isActive = idx === activeSlide;
-                return (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    aria-label={slide.title}
-                    onClick={() => {
-                      setManualOverride(true);
-                      setActiveSlide(idx);
-                    }}
-                    className={`${styles.dotBtn} ${isActive ? styles.dotBtnActive : ""}`}
-                  />
-                );
-              })}
             </div>
           </div>
         </div>
