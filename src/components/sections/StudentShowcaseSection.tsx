@@ -9,7 +9,6 @@ export function StudentShowcaseSection() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeSlide, setActiveSlide] = useState(0);
   const [scrollScale, setScrollScale] = useState(0.5);
-  const [scrollTranslateY, setScrollTranslateY] = useState(-150);
   const [isDesktop, setIsDesktop] = useState(true);
   const [manualOverride, setManualOverride] = useState(false);
 
@@ -34,14 +33,12 @@ export function StudentShowcaseSection() {
       const total = el.offsetHeight - window.innerHeight;
       if (total <= 0) {
         setScrollScale(1);
-        setScrollTranslateY(0);
         return;
       }
       const ratio = Math.min(Math.max(-rect.top / total, 0), 1);
-      // Match Framer scroll target #13: scale(0.5) translateY(-150px) -> scale(1) translateY(-50px)
+      // Scale smoothly from 0.5 -> 1.0 from center-top so heading never gets overlapped
       const scaleProgress = Math.min(ratio / 0.45, 1);
       setScrollScale(0.5 + scaleProgress * 0.5);
-      setScrollTranslateY(-150 + scaleProgress * 100);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -53,7 +50,6 @@ export function StudentShowcaseSection() {
   }, []);
 
   const effectiveScale = isDesktop && !manualOverride ? scrollScale : 1;
-  const effectiveY = isDesktop && !manualOverride ? scrollTranslateY : 0;
 
   return (
     <section id="student-showcase" className={styles.section}>
@@ -70,14 +66,14 @@ export function StudentShowcaseSection() {
         </div>
 
         <div ref={trackRef} className={styles.scrollArea}>
-          <div className={styles.stickyFrameWrap}>
-            <div
-              className={styles.frame}
-              style={{
-                transform: `translate3d(0, ${effectiveY}px, 0) scale(${effectiveScale})`,
-                transformOrigin: "center top",
-              }}
-            >
+          <div
+            className={styles.stickyFrameWrap}
+            style={{
+              transform: `scale(${effectiveScale})`,
+              transformOrigin: "center top",
+            }}
+          >
+            <div className={styles.frame}>
               {studentShowcaseData.slides.map((slide, idx) => (
                 <div
                   key={slide.id}
