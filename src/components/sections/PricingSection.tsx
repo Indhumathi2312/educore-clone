@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { pricingData } from "@/data/pricing";
 import { CheckBoxIcon } from "@/components/icons/EducoreIcons";
+import { WordReveal, RevealBlock } from "@/components/motion/MotionPrimitives";
 import styles from "./PricingSection.module.css";
 
 export function PricingSection() {
@@ -14,7 +15,11 @@ export function PricingSection() {
       <div className={styles.inner}>
         <div className={styles.header}>
           <span className="section-pill section-pill--yellow">{pricingData.pill}</span>
-          <h2 className={`type-h2 ${styles.heading}`}>{pricingData.heading}</h2>
+          <WordReveal
+            as="h2"
+            lines={[pricingData.heading]}
+            className={`type-h2 ${styles.heading}`}
+          />
         </div>
 
         {/* Interactive Billing Toggle */}
@@ -48,7 +53,7 @@ export function PricingSection() {
         </div>
 
         {/* 3 Pricing Cards */}
-        <div className={styles.cardsGrid}>
+        <RevealBlock className={styles.cardsGrid}>
           {pricingData.tiers.map((tier) => {
             const isPopular = Boolean(tier.popular);
             const displayPrice = installments ? tier.priceInstallment : tier.priceOnce;
@@ -83,7 +88,7 @@ export function PricingSection() {
                   <div className={styles.cardBody}>
                     <div className={styles.cardHeader}>
                       <h6 className="type-h6">{tier.name}</h6>
-                      <div className={styles.priceBlock}>
+                      <div key={`${tier.id}-${installments}`} className={`${styles.priceBlock} ${styles.priceSwap}`}>
                         <div className={`type-h3 ${styles.priceValue}`}>{displayPrice}</div>
                         <p className="type-body-sm" style={{ color: "var(--token-text-body)" }}>
                           {displaySub}
@@ -117,7 +122,7 @@ export function PricingSection() {
               </div>
             );
           })}
-        </div>
+        </RevealBlock>
       </div>
     </section>
   );

@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { communityData } from "@/data/extras";
+import { WordReveal, RevealBlock } from "@/components/motion/MotionPrimitives";
 import styles from "./CommunitySection.module.css";
 
 export function CommunitySection() {
@@ -58,10 +59,14 @@ export function CommunitySection() {
           <div className="icon-badge-dark">
             <img src={communityData.icon} alt="" width={16} height={14} />
           </div>
-          <h2 className={`type-h2 ${styles.heading}`}>{communityData.heading}</h2>
+          <WordReveal
+            as="h2"
+            lines={[communityData.heading]}
+            className={`type-h2 ${styles.heading}`}
+          />
         </div>
 
-        <div className={styles.coverflowWrap}>
+        <RevealBlock className={styles.coverflowWrap}>
           <div
             ref={stageRef}
             className={styles.arcStage}
@@ -133,7 +138,7 @@ export function CommunitySection() {
               <img src={communityData.nextIcon} alt="" width={14} height={14} />
             </button>
           </div>
-        </div>
+        </RevealBlock>
 
         <Link href={communityData.ctaHref} className="btn-primary-pill type-btn-lg">
           {communityData.ctaLabel}

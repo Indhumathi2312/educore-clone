@@ -1,7 +1,10 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { siteConfig } from "@/data/site";
 import { FooterBadgeIcon, MadeByWordmark } from "@/components/icons/EducoreIcons";
+import { WordReveal } from "@/components/motion/MotionPrimitives";
 import styles from "./Footer.module.css";
 
 export function Footer() {
@@ -28,7 +31,11 @@ export function Footer() {
               <FooterBadgeIcon />
             </div>
 
-            <h2 className={`type-h2 ${styles.ctaHeading}`}>{footer.ctaHeading}</h2>
+            <WordReveal
+              as="h2"
+              lines={[footer.ctaHeading]}
+              className={`type-h2 ${styles.ctaHeading}`}
+            />
 
             <img
               src={footer.decorations.green}

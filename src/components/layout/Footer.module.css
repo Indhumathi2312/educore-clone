@@ -97,6 +97,7 @@
   height: 136px;
   object-fit: contain;
   pointer-events: none;
+  animation: footerFloatSlow 5.5s ease-in-out infinite;
 }
 
 .decOrange {
@@ -107,6 +108,24 @@
   height: 85px;
   object-fit: contain;
   pointer-events: none;
+  animation: footerFloatSlow 4.8s ease-in-out infinite reverse;
+}
+
+@keyframes footerFloatSlow {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .decGreen,
+  .decOrange {
+    animation: none;
+  }
 }
 
 .ctaSubtext {

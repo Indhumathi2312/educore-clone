@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { heroData } from "@/data/hero";
 import {
@@ -10,6 +12,7 @@ import {
   ArrowUpGreenIcon,
   SparklineChart,
 } from "@/components/icons/EducoreIcons";
+import { WordReveal, RevealBlock } from "@/components/motion/MotionPrimitives";
 import styles from "./HeroSection.module.css";
 
 function ChipIcon({ type }: { type: "online" | "hands-on" | "certificate" }) {
@@ -25,10 +28,33 @@ const CHIP_TILE_COLORS: Record<"online" | "hands-on" | "certificate", string> = 
 };
 
 export function HeroSection() {
+  const heroRef = useRef<HTMLElement>(null);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const repeatedChips = [...heroData.chips, ...heroData.chips, ...heroData.chips, ...heroData.chips];
 
+  useEffect(() => {
+    const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    const onScroll = () => {
+      const el = heroRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const total = Math.max(el.offsetHeight - 200, 1);
+      const ratio = Math.min(Math.max(-rect.top / total, 0), 1);
+      setScrollProgress(ratio);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Framer __framer__transformTargets: badge y 0 -> 400, earning card y 0 -> 680
+  const badgeY = Math.round(scrollProgress * 400);
+  const earningY = Math.round(scrollProgress * 640);
+
   return (
-    <section id="hero" className={styles.hero}>
+    <section ref={heroRef} id="hero" className={styles.hero}>
       {/* Dotted background with radial white fade */}
       <div className={styles.bgWrapper} aria-hidden="true">
         <div className={styles.dottedGrid}>
@@ -47,6 +73,7 @@ export function HeroSection() {
           width={290}
           height={290}
           className={styles.floatingBadge}
+          style={{ transform: `translate3d(0, ${badgeY}px, 0)` }}
         />
 
         {/* Hero Top Text + CTAs */}
@@ -57,11 +84,12 @@ export function HeroSection() {
               <span className={styles.pillOpenText}>{heroData.pillText}</span>
             </div>
 
-            <h1 className={`type-h1 ${styles.title}`}>
-              {heroData.titleLine1}
-              <br />
-              {heroData.titleLine2}
-            </h1>
+            <WordReveal
+              as="h1"
+              lines={[heroData.titleLine1, heroData.titleLine2]}
+              className={`type-h1 ${styles.title}`}
+              immediate
+            />
 
             <p className={`type-body-lg ${styles.subtitle}`}>{heroData.subtitle}</p>
           </div>
@@ -98,7 +126,7 @@ export function HeroSection() {
         </div>
 
         {/* Hero Dashboard Preview + Floating Earning Card */}
-        <div className={styles.showcaseWrap}>
+        <RevealBlock className={styles.showcaseWrap}>
           <div className={styles.dashboardFrame}>
             <img
               src={heroData.dashboardImage}
@@ -110,7 +138,11 @@ export function HeroSection() {
             />
           </div>
 
-          <div className={styles.earningCard} aria-label="Earning growth overview card">
+          <div
+            className={styles.earningCard}
+            aria-label="Earning growth overview card"
+            style={{ transform: `translate3d(0, ${earningY}px, 0)` }}
+          >
             <div className={styles.earningCardInner}>
               <div className={styles.earningIconCircle}>
                 <EarningPulseIcon />
@@ -138,7 +170,7 @@ export function HeroSection() {
               </div>
             </div>
           </div>
-        </div>
+        </RevealBlock>
       </div>
     </section>
   );

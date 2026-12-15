@@ -33,6 +33,10 @@
   max-width: 500px;
 }
 
+.carouselFull {
+  width: 100%;
+}
+
 .carouselWrap {
   width: 100%;
   display: flex;
@@ -40,6 +44,21 @@
   align-items: center;
   gap: 48px;
   touch-action: pan-y;
+}
+
+.cardsStageSwap {
+  animation: testimonialSwap 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes testimonialSwap {
+  from {
+    opacity: 0.35;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .cardsStage {
@@ -183,12 +202,18 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .controlBtn:hover {
   background: var(--token-white-15);
   transform: scale(1.04);
+}
+
+.controlBtn:active {
+  transform: scale(0.96);
 }
 
 .counterPill {

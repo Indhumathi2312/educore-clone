@@ -8,6 +8,7 @@ import {
   LaptopIcon,
   TextAlignBarsSvg,
 } from "@/components/icons/EducoreIcons";
+import { WordReveal, RevealBlock } from "@/components/motion/MotionPrimitives";
 import styles from "./OverviewSection.module.css";
 
 function FeatureIcon({ type }: { type: "direction" | "build" | "job" }) {
@@ -30,15 +31,15 @@ export function OverviewSection() {
           <div className="icon-badge-dark">
             <img src={overviewData.icon} alt="" width={12} height={14} />
           </div>
-          <h2 className={`type-h2 ${styles.heading}`}>
-            {overviewData.headingLines[0]}
-            <br />
-            {overviewData.headingLines[1]}
-          </h2>
+          <WordReveal
+            as="h2"
+            lines={[overviewData.headingLines[0], overviewData.headingLines[1]]}
+            className={`type-h2 ${styles.heading}`}
+          />
         </div>
 
         {/* 3-Column Bento Grid */}
-        <div className={styles.bentoGrid}>
+        <RevealBlock className={styles.bentoGrid}>
           {/* Column 1 */}
           <div className={styles.bentoCol}>
             {/* Basics Card */}
@@ -103,7 +104,6 @@ export function OverviewSection() {
                   alt="Mobile UI portfolio project preview"
                   width={960}
                   height={1435}
-                  loading="lazy"
                   className={styles.portfolioImg}
                 />
               </div>
@@ -117,7 +117,6 @@ export function OverviewSection() {
               alt="Interactive live route design project"
               width={1029}
               height={2003}
-              loading="lazy"
               className={styles.liveMapImg}
             />
           </div>
@@ -135,14 +134,12 @@ export function OverviewSection() {
                   <img
                     src={overviewData.critiqueCard.images[0].src}
                     alt={overviewData.critiqueCard.images[0].alt}
-                    loading="lazy"
                   />
                 </div>
                 <div className={styles.critiquePhotoRight}>
                   <img
                     src={overviewData.critiqueCard.images[1].src}
                     alt={overviewData.critiqueCard.images[1].alt}
-                    loading="lazy"
                   />
                 </div>
               </div>
@@ -159,16 +156,15 @@ export function OverviewSection() {
                   alt=""
                   width={339}
                   height={323}
-                  loading="lazy"
                   className={styles.jobReadyImg}
                 />
               </div>
             </div>
           </div>
-        </div>
+        </RevealBlock>
 
         {/* Bottom Feature Row */}
-        <div className={styles.featureRow}>
+        <RevealBlock className={styles.featureRow} delayMs={60}>
           {overviewData.featureCards.map((fc) => (
             <div key={fc.id} className={styles.featureCard}>
               <div
@@ -185,7 +181,7 @@ export function OverviewSection() {
               </div>
             </div>
           ))}
-        </div>
+        </RevealBlock>
       </div>
     </section>
   );

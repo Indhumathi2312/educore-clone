@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { careerData } from "@/data/curriculum";
+import { WordReveal } from "@/components/motion/MotionPrimitives";
 import styles from "./CareerSection.module.css";
 
 export function CareerSection() {
@@ -34,19 +35,18 @@ export function CareerSection() {
       <div className={styles.inner}>
         <div className={styles.header}>
           <span className="section-pill section-pill--light">{careerData.pill}</span>
-          <h2 className={`type-h2 ${styles.heading}`}>
-            {careerData.headingLines[0]}
-            <br />
-            {careerData.headingLines[1]}
-          </h2>
+          <WordReveal
+            as="h2"
+            lines={careerData.headingLines}
+            className={`type-h2 ${styles.heading}`}
+          />
         </div>
 
         {/* Scroll-Stacked Deck across Desktop, Tablet, and Mobile */}
         <div ref={scrollAreaRef} className={styles.scrollTrack}>
           <div className={styles.stickyStage}>
             {careerData.cards.map((card, index) => {
-              // At rest (progress=0), Make an Impact (last card) sits on top of the fanned deck.
-              // Scrolling peels cards from top (index 5 down to 1) cleanly, revealing cards beneath.
+              // Exact Framer targets #4-#8: top 5 cards peel y: 0 -> -700px sequentially on scroll
               const peelSteps = totalCards - 1;
               const reverseIdx = peelSteps - index;
               const stepSpan = 1 / peelSteps;
@@ -57,10 +57,10 @@ export function CareerSection() {
               );
 
               const isBottomCard = index === 0;
-              const translateY = isBottomCard ? 0 : -localProgress * 560;
+              const translateY = isBottomCard ? 0 : -localProgress * 700;
               const opacity = isBottomCard
                 ? 1
-                : Math.max(1 - localProgress * 1.4, 0);
+                : Math.max(1 - localProgress * 1.15, 0);
 
               return (
                 <article

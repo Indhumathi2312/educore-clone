@@ -116,6 +116,11 @@
   display: block;
   border-radius: 4px;
   filter: drop-shadow(-31px 35px 44px rgba(0, 0, 0, 0.45));
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cardOffer:hover .ebookImg {
+  transform: translateY(-6px) rotate(-2deg) scale(1.03);
 }
 
 .ebookShadow {

@@ -14,6 +14,7 @@ import {
   ScreenStatIcon,
   StarIcon,
 } from "@/components/icons/EducoreIcons";
+import { WordReveal, RevealBlock } from "@/components/motion/MotionPrimitives";
 import styles from "./CurriculumSection.module.css";
 
 function StatBoxIcon({ icon }: { icon: "clock" | "book" | "screen" }) {
@@ -34,10 +35,14 @@ export function CurriculumSection() {
       <div className={styles.panel}>
         <div className={styles.headingGroup}>
           <span className="section-pill section-pill--dark">{curriculumData.pill}</span>
-          <h2 className={`type-h2 ${styles.heading}`}>{curriculumData.heading}</h2>
+          <WordReveal
+            as="h2"
+            lines={[curriculumData.heading]}
+            className={`type-h2 ${styles.heading}`}
+          />
         </div>
 
-        <div className={styles.columns}>
+        <RevealBlock className={styles.columns}>
           {/* Left: 6 Curriculum Modules Accordion */}
           <div className={styles.modulesCol}>
             {curriculumData.modules.map((mod) => {
@@ -68,26 +73,32 @@ export function CurriculumSection() {
                     </span>
                   </button>
 
-                  {isOpen && (
-                    <div id={`module-panel-${mod.id}`} className={styles.lessonsList}>
-                      {mod.lessons.map((lesson, idx) => (
-                        <div key={idx} className={styles.lessonRow}>
-                          <div className={styles.lessonCheck}>
-                            <CheckBoxIcon size={14} color="#ffffff" />
+                  <div
+                    id={`module-panel-${mod.id}`}
+                    aria-hidden={!isOpen}
+                    className={`${styles.accordionBody} ${isOpen ? styles.accordionBodyOpen : ""}`}
+                  >
+                    <div className={styles.accordionInner}>
+                      <div className={styles.lessonsList}>
+                        {mod.lessons.map((lesson, idx) => (
+                          <div key={idx} className={styles.lessonRow}>
+                            <div className={styles.lessonCheck}>
+                              <CheckBoxIcon size={14} color="#ffffff" />
+                            </div>
+                            <div className={styles.lessonContent}>
+                              <span className={`type-body ${styles.lessonTitle}`}>
+                                {lesson.title}
+                              </span>
+                              <span className={styles.lessonDuration}>
+                                <ClockIcon size={12} color="#878787" />
+                                <span>{lesson.duration}</span>
+                              </span>
+                            </div>
                           </div>
-                          <div className={styles.lessonContent}>
-                            <span className={`type-body ${styles.lessonTitle}`}>
-                              {lesson.title}
-                            </span>
-                            <span className={styles.lessonDuration}>
-                              <ClockIcon size={12} color="#878787" />
-                              <span>{lesson.duration}</span>
-                            </span>
-                          </div>
-                        </div>
-                      ))}
+                        ))}
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })}
@@ -173,7 +184,7 @@ export function CurriculumSection() {
               </div>
             </div>
           </aside>
-        </div>
+        </RevealBlock>
       </div>
     </section>
   );

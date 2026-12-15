@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { projectBuildData } from "@/data/showcase";
+import { WordReveal } from "@/components/motion/MotionPrimitives";
 import styles from "./ProjectBuildSection.module.css";
 
 export function ProjectBuildSection() {
@@ -52,11 +53,11 @@ export function ProjectBuildSection() {
           <div className="icon-badge-dark">
             <img src={projectBuildData.icon} alt="" width={16} height={16} />
           </div>
-          <h2 className={`type-h2 ${styles.heading}`}>
-            {projectBuildData.headingLines[0]}
-            <br />
-            {projectBuildData.headingLines[1]}
-          </h2>
+          <WordReveal
+            as="h2"
+            lines={projectBuildData.headingLines}
+            className={`type-h2 ${styles.heading}`}
+          />
         </div>
 
         <div

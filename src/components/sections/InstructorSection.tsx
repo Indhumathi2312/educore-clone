@@ -1,5 +1,6 @@
 import React from "react";
 import { instructorData } from "@/data/instructor";
+import { WordReveal, RevealBlock } from "@/components/motion/MotionPrimitives";
 import styles from "./InstructorSection.module.css";
 
 export function InstructorSection() {
@@ -10,10 +11,14 @@ export function InstructorSection() {
       <div className={styles.inner}>
         <div className={styles.header}>
           <span className="section-pill section-pill--light">{instructorData.pill}</span>
-          <h2 className={`type-h2 ${styles.heading}`}>{instructorData.name}</h2>
+          <WordReveal
+            as="h2"
+            lines={[instructorData.name]}
+            className={`type-h2 ${styles.heading}`}
+          />
         </div>
 
-        <div className={styles.body}>
+        <RevealBlock className={styles.body}>
           <div className={styles.cardsRow}>
             {/* Left: Portrait Card with Floating Stat Overlay */}
             <div className={styles.photoCard}>
@@ -98,7 +103,7 @@ export function InstructorSection() {
               </div>
             </div>
           </div>
-        </div>
+        </RevealBlock>
       </div>
     </section>
   );

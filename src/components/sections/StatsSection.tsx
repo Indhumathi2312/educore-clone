@@ -7,6 +7,7 @@ import {
   TimerIcon,
   InfinityStatIcon,
 } from "@/components/icons/EducoreIcons";
+import { WordReveal, RevealBlock } from "@/components/motion/MotionPrimitives";
 import styles from "./StatsSection.module.css";
 
 function StatCardIcon({
@@ -35,10 +36,14 @@ export function StatsSection() {
           <div className="icon-badge-dark">
             <UpgradeMonitorIcon size={16} color="#ffffff" />
           </div>
-          <h2 className={`type-h2 ${styles.heading}`}>{statsData.heading}</h2>
+          <WordReveal
+            as="h2"
+            lines={[statsData.heading]}
+            className={`type-h2 ${styles.heading}`}
+          />
         </div>
 
-        <div className={styles.cardsGrid}>
+        <RevealBlock className={styles.cardsGrid}>
           {statsData.cards.map((card) => (
             <article key={card.id} className={styles.statCard}>
               <div
@@ -58,7 +63,7 @@ export function StatsSection() {
               </div>
             </article>
           ))}
-        </div>
+        </RevealBlock>
       </div>
     </section>
   );

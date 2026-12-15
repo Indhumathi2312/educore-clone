@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { processData } from "@/data/showcase";
+import { WordReveal } from "@/components/motion/MotionPrimitives";
 import styles from "./ProcessSection.module.css";
 
 export function ProcessSection() {
@@ -34,19 +35,20 @@ export function ProcessSection() {
         <div ref={trackRef} className={styles.desktopTrack}>
           <div className={styles.stickyHeader}>
             <span className="section-pill section-pill--cyan">{processData.pill}</span>
-            <h2 className={`type-h2 ${styles.heading}`}>
-              {processData.headingLines[0]}
-              <br />
-              {processData.headingLines[1]}
-            </h2>
+            <WordReveal
+              as="h2"
+              lines={processData.headingLines}
+              className={`type-h2 ${styles.heading}`}
+            />
           </div>
 
           <div className={styles.stickyCardsRow}>
             {processData.steps.map((step, idx) => {
-              const seg = 1 / processData.steps.length;
-              const start = idx * seg * 0.6;
-              const local = Math.min(Math.max((progress - start) / 0.4, 0), 1);
-              const ty = (1 - local) * 32;
+              // Framer targets #9-#12: each step rises smoothly y: 900 -> 0 across scroll
+              const start = idx * 0.16;
+              const local = Math.min(Math.max((progress - start) / 0.28, 0), 1);
+              const eased = 1 - Math.pow(1 - local, 3);
+              const ty = (1 - eased) * 900;
 
               return (
                 <article
@@ -88,11 +90,11 @@ export function ProcessSection() {
         <div className={styles.compactLayout}>
           <div className={styles.compactHeader}>
             <span className="section-pill section-pill--cyan">{processData.pill}</span>
-            <h2 className={`type-h2 ${styles.heading}`}>
-              {processData.headingLines[0]}
-              <br />
-              {processData.headingLines[1]}
-            </h2>
+            <WordReveal
+              as="h2"
+              lines={processData.headingLines}
+              className={`type-h2 ${styles.heading}`}
+            />
           </div>
 
           <div className={styles.compactRow}>

@@ -3,6 +3,7 @@
 import React, { useState, useRef } from "react";
 import { starterKitData } from "@/data/extras";
 import { CheckBoxIcon } from "@/components/icons/EducoreIcons";
+import { WordReveal, RevealBlock } from "@/components/motion/MotionPrimitives";
 import styles from "./StarterKitSection.module.css";
 
 export function StarterKitSection() {
@@ -21,14 +22,14 @@ export function StarterKitSection() {
       <div className={styles.panel}>
         <div className={styles.header}>
           <span className="section-pill section-pill--cyan">{starterKitData.pill}</span>
-          <h2 className={`type-h2 ${styles.heading}`}>
-            {starterKitData.headingLines[0]}
-            <br />
-            {starterKitData.headingLines[1]}
-          </h2>
+          <WordReveal
+            as="h2"
+            lines={starterKitData.headingLines}
+            className={`type-h2 ${styles.heading}`}
+          />
         </div>
 
-        <div className={styles.row}>
+        <RevealBlock className={styles.row}>
           {/* Left: Dark Offer Card */}
           <div className={styles.cardOffer}>
             <div className={styles.offerTop}>
@@ -145,7 +146,7 @@ export function StarterKitSection() {
               )}
             </div>
           </div>
-        </div>
+        </RevealBlock>
       </div>
 
       {/* Native Accessible Video Training Modal Dialog */}

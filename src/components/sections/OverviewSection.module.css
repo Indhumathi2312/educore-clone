@@ -85,11 +85,17 @@
   box-shadow:
     7px 14px 34px rgba(0, 0, 0, 0.06),
     27px 56px 62px rgba(0, 0, 0, 0.05);
-  transition: transform 0.25s ease;
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .basicsCard:hover .swatchCard {
-  transform: translateY(-4px);
+  transform: rotate(-1deg);
+  box-shadow:
+    7px 14px 34px rgba(0, 0, 0, 0.09),
+    27px 57px 62px rgba(0, 0, 0, 0.05),
+    60px 126px 84px rgba(0, 0, 0, 0.03);
 }
 
 .swatchRow {
@@ -172,6 +178,11 @@
   flex: 1;
   display: flex;
   justify-content: center;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.portfolioCard:hover .portfolioMockup {
+  transform: scale(1.01);
 }
 
 .portfolioGlow {
@@ -251,7 +262,7 @@
   border: 3px solid var(--token-bg-page);
   overflow: hidden;
   box-shadow: 0px 19px 19px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .critiquePhotoLeft {
@@ -264,11 +275,11 @@
 }
 
 .critiqueCard:hover .critiquePhotoLeft {
-  transform: rotate(-7deg) translateY(-6px);
+  transform: rotate(-7deg);
 }
 
 .critiqueCard:hover .critiquePhotoRight {
-  transform: rotate(5deg) translateY(-6px);
+  transform: rotate(5deg);
 }
 
 .critiquePhotoLeft img,
@@ -308,6 +319,15 @@
   object-fit: contain;
   filter: drop-shadow(-8px 18px 19px rgba(0, 0, 0, 0.1))
     drop-shadow(-34px 71px 34px rgba(0, 0, 0, 0.2));
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jobReadyCard:hover .jobReadyImg {
+  transform: scale(1.1);
+  filter: drop-shadow(-8px 18px 19px rgba(0, 0, 0, 0.1))
+    drop-shadow(-34px 90px 34px rgba(0, 0, 0, 0.25));
 }
 
 .featureRow {

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { faqData } from "@/data/extras";
 import { FaqQuestionIcon, MinusIcon, PlusIcon } from "@/components/icons/EducoreIcons";
+import { WordReveal, RevealBlock } from "@/components/motion/MotionPrimitives";
 import styles from "./FaqSection.module.css";
 
 export function FaqSection() {
@@ -16,14 +17,15 @@ export function FaqSection() {
           <div className="icon-badge-dark">
             <FaqQuestionIcon />
           </div>
-          <h2 id="faq-heading" className={`type-h2 ${styles.heading}`}>
-            {faqData.headingLines[0]}
-            <br />
-            {faqData.headingLines[1]}
-          </h2>
+          <WordReveal
+            as="h2"
+            id="faq-heading"
+            lines={faqData.headingLines}
+            className={`type-h2 ${styles.heading}`}
+          />
         </div>
 
-        <div className={styles.faqBody}>
+        <RevealBlock className={styles.faqBody}>
           <div className={styles.accordionList}>
             {faqData.items.map((item) => {
               const isOpen = openId === item.id;
@@ -69,7 +71,7 @@ export function FaqSection() {
               {faqData.footerCta.label}
             </Link>
           </div>
-        </div>
+        </RevealBlock>
       </div>
 
       <div className={styles.bottomDivider} />

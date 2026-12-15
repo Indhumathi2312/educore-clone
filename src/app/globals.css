@@ -281,16 +281,19 @@ select {
     0px 19px 8px 0px rgba(0, 0, 0, 0.01),
     0px 0px 0px 1px rgb(0, 0, 0),
     inset 0px 1.5px 0px 0px rgba(255, 255, 255, 0.25);
-  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 0.2s ease,
+    box-shadow 0.25s ease;
 }
 
 .btn-primary-pill:hover {
-  transform: translateY(-1px);
+  transform: translateY(-1px) scale(1.015);
   filter: brightness(1.08);
 }
 
 .btn-primary-pill:active {
-  transform: translateY(0);
+  transform: scale(0.98);
 }
 
 .btn-primary-pill--sm {
@@ -310,12 +313,18 @@ select {
   color: var(--token-dark);
   background: var(--token-surface-light);
   box-shadow: 0px 0px 0px 0.5px rgba(0, 0, 0, 0.08);
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  transition:
+    transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.2s ease;
 }
 
 .btn-secondary-pill:hover {
-  transform: translateY(-1px);
+  transform: translateY(-1px) scale(1.015);
   background: var(--token-surface-muted);
+}
+
+.btn-secondary-pill:active {
+  transform: scale(0.98);
 }
 
 .btn-white-pill {

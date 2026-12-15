@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { testimonialsData } from "@/data/testimonials";
 import { StarIcon } from "@/components/icons/EducoreIcons";
+import { WordReveal, RevealBlock } from "@/components/motion/MotionPrimitives";
 import styles from "./TestimonialsSection.module.css";
 
 export function TestimonialsSection() {
@@ -54,16 +55,21 @@ export function TestimonialsSection() {
       <div className={styles.panel}>
         <div className={styles.headingGroup}>
           <span className="section-pill section-pill--lime">{testimonialsData.pill}</span>
-          <h2 className={`type-h2 ${styles.heading}`}>{testimonialsData.heading}</h2>
+          <WordReveal
+            as="h2"
+            lines={[testimonialsData.heading]}
+            className={`type-h2 ${styles.heading}`}
+          />
         </div>
 
-        <div
-          ref={wrapRef}
-          className={styles.carouselWrap}
-          onPointerDown={handlePointerDown}
-          onPointerUp={handlePointerUp}
-        >
-          <div className={styles.cardsStage} aria-live="polite">
+        <RevealBlock className={styles.carouselFull}>
+          <div
+            ref={wrapRef}
+            className={styles.carouselWrap}
+            onPointerDown={handlePointerDown}
+            onPointerUp={handlePointerUp}
+          >
+            <div key={item.id} className={`${styles.cardsStage} ${styles.cardsStageSwap}`} aria-live="polite">
             {isMobileSingleCard ? (
               <div className={styles.mobileSingleCard}>
                 <div className={styles.quoteTop}>
@@ -161,7 +167,8 @@ export function TestimonialsSection() {
               <img src={testimonialsData.nextIcon} alt="" width={16} height={16} />
             </button>
           </div>
-        </div>
+          </div>
+        </RevealBlock>
       </div>
     </section>
   );
